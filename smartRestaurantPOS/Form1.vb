@@ -1,5 +1,4 @@
-﻿Imports System.Globalization
-Imports System.IO
+﻿Imports System.IO
 Imports System.Text
 
 Public Class Form1
@@ -151,12 +150,10 @@ Public Class Form1
 
             ' Generate itemized receipt
             GenerateReceipt(cashTendered)
-            LogOrderToCsv(cashTendered)
             btnSaveReceipt.Enabled = True
 
             MessageBox.Show("Order completed successfully!", "Checkout Complete",
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
-
 
         Catch ex As Exception
             MessageBox.Show($"An unexpected error occurred: {ex.Message}",
@@ -207,43 +204,6 @@ Public Class Form1
         rtbReceipt.Text = sb.ToString()
     End Sub
 
-    '----LOG FORMATTING----
-    Private Sub LogOrderToCsv(cashPaid As Decimal)
-        Dim folderPath As String = Path.GetDirectoryName(AppPaths.SalesLog)
-        If Not String.IsNullOrWhiteSpace(folderPath) Then
-            Directory.CreateDirectory(folderPath)
-        End If
-
-        Dim writeHeader As Boolean = Not File.Exists(AppPaths.SalesLog) OrElse New FileInfo(AppPaths.SalesLog).Length = 0
-        Dim ci As CultureInfo = CultureInfo.InvariantCulture
-        Dim orderType As String = If(rdoTakeaway.Checked, "Takeaway", "Dine-In")
-        Dim changeAmount As Decimal = cashPaid - currentGrandTotal
-
-        Using writer As New StreamWriter(AppPaths.SalesLog, append:=True)
-            If writeHeader Then
-                writer.WriteLine("Timestamp,OrderType,Payment,Burger,Fries,Chicken,Soda,Subtotal,Discount,Vat,GrandTotal,AmountPaid,Change")
-            End If
-
-            Dim fields As String() = {
-                DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", ci),
-                orderType,
-                cboPayment.Text,
-                CInt(numBurger.Value).ToString(ci),
-                CInt(numFries.Value).ToString(ci),
-                CInt(numChicken.Value).ToString(ci),
-                CInt(numSoda.Value).ToString(ci),
-                currentSubtotal.ToString("0.##", ci),
-                currentDiscount.ToString("0.##", ci),
-                currentVat.ToString("0.##", ci),
-                currentGrandTotal.ToString("0.##", ci),
-                cashPaid.ToString("0.##", ci),
-                changeAmount.ToString("0.##", ci)
-            }
-
-            writer.WriteLine(String.Join(",", fields))
-        End Using
-    End Sub
-
     ' 7. CLEAR ORDER BUTTON: Reset all controls
     Private Sub btnClear_Click(sender As Object, e As EventArgs) Handles btnClear.Click
         chkBurger.Checked = False
@@ -279,7 +239,4 @@ Public Class Form1
         End Try
     End Sub
 
-    Private Sub btnBack_Click(sender As Object, e As EventArgs) Handles btnBack.Click
-        Me.Close()
-    End Sub
 End Class

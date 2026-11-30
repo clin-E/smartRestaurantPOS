@@ -53,7 +53,6 @@ Partial Class Form1
         rtbReceipt = New RichTextBox()
         lblClock = New Label()
         tmrClock = New Timer(components)
-        btnBack = New Button()
         grpMenu.SuspendLayout()
         CType(numSoda, ComponentModel.ISupportInitialize).BeginInit()
         CType(numChicken, ComponentModel.ISupportInitialize).BeginInit()
@@ -179,7 +178,7 @@ Partial Class Form1
         grpPayment.Size = New Size(223, 464)
         grpPayment.TabIndex = 1
         grpPayment.TabStop = False
-        grpPayment.Text = "Order && Payment"
+        grpPayment.Text = "Order & Payment"
         ' 
         ' btnSaveReceipt
         ' 
@@ -222,7 +221,7 @@ Partial Class Form1
         ' lblTotal
         ' 
         lblTotal.AutoSize = True
-        lblTotal.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        lblTotal.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         lblTotal.Location = New Point(62, 320)
         lblTotal.Name = "lblTotal"
         lblTotal.Size = New Size(125, 15)
@@ -343,7 +342,7 @@ Partial Class Form1
         ' rtbReceipt
         ' 
         rtbReceipt.Dock = DockStyle.Fill
-        rtbReceipt.Font = New Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        rtbReceipt.Font = New Font("Consolas", 9.0F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         rtbReceipt.Location = New Point(3, 19)
         rtbReceipt.Name = "rtbReceipt"
         rtbReceipt.ReadOnly = True
@@ -354,7 +353,7 @@ Partial Class Form1
         ' lblClock
         ' 
         lblClock.AutoSize = True
-        lblClock.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        lblClock.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
         lblClock.Location = New Point(394, 9)
         lblClock.Name = "lblClock"
         lblClock.Size = New Size(55, 15)
@@ -366,28 +365,11 @@ Partial Class Form1
         tmrClock.Enabled = True
         tmrClock.Interval = 1000
         ' 
-        ' btnBack
-        ' 
-        btnBack.BackColor = Color.Transparent
-        btnBack.Cursor = Cursors.Hand
-        btnBack.FlatAppearance.BorderSize = 0
-        btnBack.FlatAppearance.MouseDownBackColor = Color.Transparent
-        btnBack.FlatAppearance.MouseOverBackColor = Color.Transparent
-        btnBack.FlatStyle = FlatStyle.Flat
-        btnBack.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnBack.Location = New Point(20, 6)
-        btnBack.Name = "btnBack"
-        btnBack.Size = New Size(42, 28)
-        btnBack.TabIndex = 4
-        btnBack.Text = "←"
-        btnBack.UseVisualStyleBackColor = False
-        ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
+        AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(934, 561)
-        Controls.Add(btnBack)
         Controls.Add(lblClock)
         Controls.Add(grpReceipt)
         Controls.Add(grpPayment)
@@ -438,6 +420,5 @@ Partial Class Form1
     Friend WithEvents rtbReceipt As RichTextBox
     Friend WithEvents lblClock As Label
     Friend WithEvents tmrClock As Timer
-    Friend WithEvents btnBack As Button
 
 End Class
