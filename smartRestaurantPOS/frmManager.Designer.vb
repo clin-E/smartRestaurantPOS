@@ -22,24 +22,12 @@ Partial Class frmManager
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        dgvOrdersCsv = New DataGridView()
         pnlTopBar = New Panel()
-        btnBack = New Button()
         lblManagerInfo = New Label()
-        CType(dgvOrdersCsv, ComponentModel.ISupportInitialize).BeginInit()
+        btnBack = New Button()
+        rtbSalesLog = New RichTextBox()
         pnlTopBar.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' dgvOrdersCsv
-        ' 
-        dgvOrdersCsv.AllowUserToAddRows = False
-        dgvOrdersCsv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        dgvOrdersCsv.Dock = DockStyle.Fill
-        dgvOrdersCsv.Location = New Point(0, 0)
-        dgvOrdersCsv.Name = "dgvOrdersCsv"
-        dgvOrdersCsv.ReadOnly = True
-        dgvOrdersCsv.Size = New Size(784, 461)
-        dgvOrdersCsv.TabIndex = 1
         ' 
         ' pnlTopBar
         ' 
@@ -50,6 +38,16 @@ Partial Class frmManager
         pnlTopBar.Name = "pnlTopBar"
         pnlTopBar.Size = New Size(784, 45)
         pnlTopBar.TabIndex = 2
+        ' 
+        ' lblManagerInfo
+        ' 
+        lblManagerInfo.AutoSize = True
+        lblManagerInfo.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblManagerInfo.Location = New Point(300, 12)
+        lblManagerInfo.Name = "lblManagerInfo"
+        lblManagerInfo.Size = New Size(178, 20)
+        lblManagerInfo.TabIndex = 2
+        lblManagerInfo.Text = "Manager Database View"
         ' 
         ' btnBack
         ' 
@@ -65,32 +63,32 @@ Partial Class frmManager
         btnBack.Text = "←"
         btnBack.UseVisualStyleBackColor = True
         ' 
-        ' lblManagerInfo
+        ' rtbSalesLog
         ' 
-        lblManagerInfo.AutoSize = True
-        lblManagerInfo.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        lblManagerInfo.Location = New Point(300, 12)
-        lblManagerInfo.Name = "lblManagerInfo"
-        lblManagerInfo.Size = New Size(178, 20)
-        lblManagerInfo.TabIndex = 2
-        lblManagerInfo.Text = "Manager Database View"
+        rtbSalesLog.Dock = DockStyle.Fill
+        rtbSalesLog.Location = New Point(0, 45)
+        rtbSalesLog.Name = "rtbSalesLog"
+        rtbSalesLog.ReadOnly = True
+        rtbSalesLog.Size = New Size(784, 416)
+        rtbSalesLog.TabIndex = 3
+        rtbSalesLog.Text = ""
+        rtbSalesLog.WordWrap = False
         ' 
         ' frmManager
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(784, 461)
+        Controls.Add(rtbSalesLog)
         Controls.Add(pnlTopBar)
-        Controls.Add(dgvOrdersCsv)
         Name = "frmManager"
         Text = "Manager Portal - CSV Database"
-        CType(dgvOrdersCsv, ComponentModel.ISupportInitialize).EndInit()
         pnlTopBar.ResumeLayout(False)
         pnlTopBar.PerformLayout()
         ResumeLayout(False)
     End Sub
-    Friend WithEvents dgvOrdersCsv As DataGridView
     Friend WithEvents pnlTopBar As Panel
     Friend WithEvents btnBack As Button
     Friend WithEvents lblManagerInfo As Label
+    Friend WithEvents rtbSalesLog As RichTextBox
 End Class
