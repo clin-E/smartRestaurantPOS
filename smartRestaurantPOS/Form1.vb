@@ -118,7 +118,7 @@ Public Class Form1
         End If
     End Sub
 
-    ' 6. CHECKOUT BUTTON: Input Validation + Receipt Generation
+    ' 6. CHECKOUT BUTTON: Input Validation + Receipt Generation + CSV Logging
     Private Sub btnCheckout_Click(sender As Object, e As EventArgs) Handles btnCheckout.Click
         Try
             ' Validate promo code if user typed something invalid
@@ -148,17 +148,44 @@ Public Class Form1
                 End If
             End If
 
-            ' Generate itemized receipt
+            ' Generate itemized receipt and save sale to shared CSV database
             GenerateReceipt(cashTendered)
+            LogSaleToCsv()
             btnSaveReceipt.Enabled = True
 
-            MessageBox.Show("Order completed successfully!", "Checkout Complete",
+            MessageBox.Show("Order completed and logged to database!", "Checkout Complete",
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
 
         Catch ex As Exception
             MessageBox.Show($"An unexpected error occurred: {ex.Message}",
                             "System Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
+    End Sub
+
+    ' --- CSV DATABASE LOGGER (Writes to AppPaths.SalesLog) ---
+    Private Sub LogSaleToCsv()
+        Dim orderedItems As New List(Of String)
+        If numBurger.Value > 0 Then orderedItems.Add($"Burger x{numBurger.Value}")
+        If numFries.Value > 0 Then orderedItems.Add($"Fries x{numFries.Value}")
+        If numChicken.Value > 0 Then orderedItems.Add($"Grilled Chicken x{numChicken.Value}")
+        If numSoda.Value > 0 Then orderedItems.Add($"Soda x{numSoda.Value}")
+
+        Dim folderPath As String = Path.GetDirectoryName(AppPaths.SalesLog)
+        If Not Directory.Exists(folderPath) Then
+            Directory.CreateDirectory(folderPath)
+        End If
+
+        If Not File.Exists(AppPaths.SalesLog) Then
+            Dim header As String = "DateTime,OrderType,PaymentMethod,Items,Subtotal,VAT,Discount,GrandTotal"
+            File.AppendAllText(AppPaths.SalesLog, header & Environment.NewLine)
+        End If
+
+        Dim timestamp As String = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+        Dim orderType As String = If(rdoDineIn.Checked, "Dine-In", "Takeaway")
+        Dim itemsSummary As String = String.Join("; ", orderedItems).Replace("""", "'")
+        Dim row As String = $"{timestamp},{orderType},{cboPayment.Text},""{itemsSummary}"",{currentSubtotal:F2},{currentVat:F2},{currentDiscount:F2},{currentGrandTotal:F2}"
+
+        File.AppendAllText(AppPaths.SalesLog, row & Environment.NewLine)
     End Sub
 
     ' --- RECEIPT BUILDER ---
