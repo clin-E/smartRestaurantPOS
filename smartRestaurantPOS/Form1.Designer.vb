@@ -24,14 +24,16 @@ Partial Class Form1
     Private Sub InitializeComponent()
         components = New ComponentModel.Container()
         grpMenu = New GroupBox()
-        numSoda = New NumericUpDown()
-        numChicken = New NumericUpDown()
-        numFries = New NumericUpDown()
-        numBurger = New NumericUpDown()
-        chkSoda = New CheckBox()
-        chkChicken = New CheckBox()
-        chkFries = New CheckBox()
-        chkBurger = New CheckBox()
+        flpMenu = New FlowLayoutPanel()
+        Label6 = New Label()
+        Label5 = New Label()
+        Label4 = New Label()
+        btnCatDesserts = New Button()
+        btnCatDrinks = New Button()
+        btnCatLunchDinner = New Button()
+        btnCatBreakfast = New Button()
+        btnCatAll = New Button()
+        txtSearchMenu = New TextBox()
         grpPayment = New GroupBox()
         btnSaveReceipt = New Button()
         btnClear = New Button()
@@ -55,106 +57,126 @@ Partial Class Form1
         tmrClock = New Timer(components)
         btnBack = New Button()
         grpMenu.SuspendLayout()
-        CType(numSoda, ComponentModel.ISupportInitialize).BeginInit()
-        CType(numChicken, ComponentModel.ISupportInitialize).BeginInit()
-        CType(numFries, ComponentModel.ISupportInitialize).BeginInit()
-        CType(numBurger, ComponentModel.ISupportInitialize).BeginInit()
         grpPayment.SuspendLayout()
         grpReceipt.SuspendLayout()
         SuspendLayout()
         ' 
         ' grpMenu
         ' 
-        grpMenu.Controls.Add(numSoda)
-        grpMenu.Controls.Add(numChicken)
-        grpMenu.Controls.Add(numFries)
-        grpMenu.Controls.Add(numBurger)
-        grpMenu.Controls.Add(chkSoda)
-        grpMenu.Controls.Add(chkChicken)
-        grpMenu.Controls.Add(chkFries)
-        grpMenu.Controls.Add(chkBurger)
-        grpMenu.Location = New Point(20, 40)
+        grpMenu.Controls.Add(flpMenu)
+        grpMenu.Controls.Add(Label6)
+        grpMenu.Controls.Add(Label5)
+        grpMenu.Controls.Add(Label4)
+        grpMenu.Controls.Add(btnCatDesserts)
+        grpMenu.Controls.Add(btnCatDrinks)
+        grpMenu.Controls.Add(btnCatLunchDinner)
+        grpMenu.Controls.Add(btnCatBreakfast)
+        grpMenu.Controls.Add(btnCatAll)
+        grpMenu.Controls.Add(txtSearchMenu)
+        grpMenu.Location = New Point(20, 34)
         grpMenu.Name = "grpMenu"
-        grpMenu.Size = New Size(254, 464)
+        grpMenu.Size = New Size(399, 464)
         grpMenu.TabIndex = 0
         grpMenu.TabStop = False
-        grpMenu.Text = "Menu Items"
+        grpMenu.Text = "Menu Items (All Prices in KES)"
         ' 
-        ' numSoda
+        ' flpMenu
         ' 
-        numSoda.Enabled = False
-        numSoda.Location = New Point(183, 122)
-        numSoda.Maximum = New Decimal(New Integer() {20, 0, 0, 0})
-        numSoda.Name = "numSoda"
-        numSoda.Size = New Size(65, 23)
-        numSoda.TabIndex = 7
+        flpMenu.AutoScroll = True
+        flpMenu.FlowDirection = FlowDirection.TopDown
+        flpMenu.Location = New Point(21, 166)
+        flpMenu.Name = "flpMenu"
+        flpMenu.Size = New Size(362, 292)
+        flpMenu.TabIndex = 9
+        flpMenu.WrapContents = False
         ' 
-        ' numChicken
+        ' Label6
         ' 
-        numChicken.Enabled = False
-        numChicken.Location = New Point(183, 93)
-        numChicken.Maximum = New Decimal(New Integer() {20, 0, 0, 0})
-        numChicken.Name = "numChicken"
-        numChicken.Size = New Size(65, 23)
-        numChicken.TabIndex = 6
+        Label6.AutoSize = True
+        Label6.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        Label6.Location = New Point(353, 139)
+        Label6.Name = "Label6"
+        Label6.Size = New Size(30, 15)
+        Label6.TabIndex = 8
+        Label6.Text = "QTY"
         ' 
-        ' numFries
+        ' Label5
         ' 
-        numFries.Enabled = False
-        numFries.Location = New Point(183, 64)
-        numFries.Maximum = New Decimal(New Integer() {20, 0, 0, 0})
-        numFries.Name = "numFries"
-        numFries.Size = New Size(65, 23)
-        numFries.TabIndex = 5
+        Label5.AutoSize = True
+        Label5.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        Label5.Location = New Point(276, 139)
+        Label5.Name = "Label5"
+        Label5.Size = New Size(71, 15)
+        Label5.TabIndex = 7
+        Label5.Text = "PRICE (KES)"
         ' 
-        ' numBurger
+        ' Label4
         ' 
-        numBurger.Enabled = False
-        numBurger.Location = New Point(183, 31)
-        numBurger.Maximum = New Decimal(New Integer() {20, 0, 0, 0})
-        numBurger.Name = "numBurger"
-        numBurger.Size = New Size(65, 23)
-        numBurger.TabIndex = 4
+        Label4.AutoSize = True
+        Label4.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        Label4.Location = New Point(21, 139)
+        Label4.Name = "Label4"
+        Label4.Size = New Size(35, 15)
+        Label4.TabIndex = 6
+        Label4.Text = "ITEM"
         ' 
-        ' chkSoda
+        ' btnCatDesserts
         ' 
-        chkSoda.AutoSize = True
-        chkSoda.Location = New Point(8, 126)
-        chkSoda.Name = "chkSoda"
-        chkSoda.Size = New Size(103, 19)
-        chkSoda.TabIndex = 3
-        chkSoda.Text = "Soda - KES 120"
-        chkSoda.UseVisualStyleBackColor = True
+        btnCatDesserts.FlatStyle = FlatStyle.Flat
+        btnCatDesserts.Location = New Point(21, 97)
+        btnCatDesserts.Name = "btnCatDesserts"
+        btnCatDesserts.Size = New Size(67, 23)
+        btnCatDesserts.TabIndex = 5
+        btnCatDesserts.Text = "Desserts"
+        btnCatDesserts.UseVisualStyleBackColor = True
         ' 
-        ' chkChicken
+        ' btnCatDrinks
         ' 
-        chkChicken.AutoSize = True
-        chkChicken.Location = New Point(8, 94)
-        chkChicken.Name = "chkChicken"
-        chkChicken.Size = New Size(157, 19)
-        chkChicken.TabIndex = 2
-        chkChicken.Text = "Grilled Chicken - KES 650"
-        chkChicken.UseVisualStyleBackColor = True
+        btnCatDrinks.FlatStyle = FlatStyle.Flat
+        btnCatDrinks.Location = New Point(255, 61)
+        btnCatDrinks.Name = "btnCatDrinks"
+        btnCatDrinks.Size = New Size(64, 23)
+        btnCatDrinks.TabIndex = 4
+        btnCatDrinks.Text = "Drinks"
+        btnCatDrinks.UseVisualStyleBackColor = True
         ' 
-        ' chkFries
+        ' btnCatLunchDinner
         ' 
-        chkFries.AutoSize = True
-        chkFries.Location = New Point(8, 65)
-        chkFries.Name = "chkFries"
-        chkFries.Size = New Size(101, 19)
-        chkFries.TabIndex = 1
-        chkFries.Text = "Fries - KES 200"
-        chkFries.UseVisualStyleBackColor = True
+        btnCatLunchDinner.FlatStyle = FlatStyle.Flat
+        btnCatLunchDinner.Location = New Point(133, 61)
+        btnCatLunchDinner.Name = "btnCatLunchDinner"
+        btnCatLunchDinner.Size = New Size(105, 23)
+        btnCatLunchDinner.TabIndex = 3
+        btnCatLunchDinner.Text = "Lunch / Dinner"
+        btnCatLunchDinner.UseVisualStyleBackColor = True
         ' 
-        ' chkBurger
+        ' btnCatBreakfast
         ' 
-        chkBurger.AutoSize = True
-        chkBurger.Location = New Point(8, 35)
-        chkBurger.Name = "chkBurger"
-        chkBurger.Size = New Size(112, 19)
-        chkBurger.TabIndex = 0
-        chkBurger.Text = "Burger - KES 450"
-        chkBurger.UseVisualStyleBackColor = True
+        btnCatBreakfast.FlatStyle = FlatStyle.Flat
+        btnCatBreakfast.Location = New Point(59, 61)
+        btnCatBreakfast.Name = "btnCatBreakfast"
+        btnCatBreakfast.Size = New Size(68, 23)
+        btnCatBreakfast.TabIndex = 2
+        btnCatBreakfast.Text = "Breakfast"
+        btnCatBreakfast.UseVisualStyleBackColor = True
+        ' 
+        ' btnCatAll
+        ' 
+        btnCatAll.FlatStyle = FlatStyle.Flat
+        btnCatAll.Location = New Point(21, 61)
+        btnCatAll.Name = "btnCatAll"
+        btnCatAll.Size = New Size(32, 23)
+        btnCatAll.TabIndex = 1
+        btnCatAll.Text = "All"
+        btnCatAll.UseVisualStyleBackColor = True
+        ' 
+        ' txtSearchMenu
+        ' 
+        txtSearchMenu.Font = New Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        txtSearchMenu.Location = New Point(21, 24)
+        txtSearchMenu.Name = "txtSearchMenu"
+        txtSearchMenu.Size = New Size(213, 25)
+        txtSearchMenu.TabIndex = 0
         ' 
         ' grpPayment
         ' 
@@ -174,9 +196,9 @@ Partial Class Form1
         grpPayment.Controls.Add(Label1)
         grpPayment.Controls.Add(rdoTakeaway)
         grpPayment.Controls.Add(rdoDineIn)
-        grpPayment.Location = New Point(332, 40)
+        grpPayment.Location = New Point(465, 34)
         grpPayment.Name = "grpPayment"
-        grpPayment.Size = New Size(223, 464)
+        grpPayment.Size = New Size(230, 464)
         grpPayment.TabIndex = 1
         grpPayment.TabStop = False
         grpPayment.Text = "Order && Payment"
@@ -260,7 +282,7 @@ Partial Class Form1
         ' 
         txtCash.Location = New Point(151, 198)
         txtCash.Name = "txtCash"
-        txtCash.Size = New Size(35, 23)
+        txtCash.Size = New Size(63, 23)
         txtCash.TabIndex = 7
         ' 
         ' Label3
@@ -333,9 +355,9 @@ Partial Class Form1
         ' grpReceipt
         ' 
         grpReceipt.Controls.Add(rtbReceipt)
-        grpReceipt.Location = New Point(621, 40)
+        grpReceipt.Location = New Point(743, 34)
         grpReceipt.Name = "grpReceipt"
-        grpReceipt.Size = New Size(231, 464)
+        grpReceipt.Size = New Size(253, 464)
         grpReceipt.TabIndex = 2
         grpReceipt.TabStop = False
         grpReceipt.Text = "Itemized Receipt"
@@ -347,7 +369,7 @@ Partial Class Form1
         rtbReceipt.Location = New Point(3, 19)
         rtbReceipt.Name = "rtbReceipt"
         rtbReceipt.ReadOnly = True
-        rtbReceipt.Size = New Size(225, 442)
+        rtbReceipt.Size = New Size(247, 442)
         rtbReceipt.TabIndex = 0
         rtbReceipt.Text = ""
         ' 
@@ -386,7 +408,7 @@ Partial Class Form1
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(934, 561)
+        ClientSize = New Size(1024, 561)
         Controls.Add(btnBack)
         Controls.Add(lblClock)
         Controls.Add(grpReceipt)
@@ -397,10 +419,6 @@ Partial Class Form1
         Text = "Smart Restaurant POS"
         grpMenu.ResumeLayout(False)
         grpMenu.PerformLayout()
-        CType(numSoda, ComponentModel.ISupportInitialize).EndInit()
-        CType(numChicken, ComponentModel.ISupportInitialize).EndInit()
-        CType(numFries, ComponentModel.ISupportInitialize).EndInit()
-        CType(numBurger, ComponentModel.ISupportInitialize).EndInit()
         grpPayment.ResumeLayout(False)
         grpPayment.PerformLayout()
         grpReceipt.ResumeLayout(False)
@@ -411,14 +429,6 @@ Partial Class Form1
     Friend WithEvents grpMenu As GroupBox
     Friend WithEvents grpPayment As GroupBox
     Friend WithEvents grpReceipt As GroupBox
-    Friend WithEvents numSoda As NumericUpDown
-    Friend WithEvents numChicken As NumericUpDown
-    Friend WithEvents numFries As NumericUpDown
-    Friend WithEvents numBurger As NumericUpDown
-    Friend WithEvents chkSoda As CheckBox
-    Friend WithEvents chkChicken As CheckBox
-    Friend WithEvents chkFries As CheckBox
-    Friend WithEvents chkBurger As CheckBox
     Friend WithEvents cboPayment As ComboBox
     Friend WithEvents Label1 As Label
     Friend WithEvents rdoTakeaway As RadioButton
@@ -439,5 +449,15 @@ Partial Class Form1
     Friend WithEvents lblClock As Label
     Friend WithEvents tmrClock As Timer
     Friend WithEvents btnBack As Button
+    Friend WithEvents txtSearchMenu As TextBox
+    Friend WithEvents btnCatDesserts As Button
+    Friend WithEvents btnCatDrinks As Button
+    Friend WithEvents btnCatLunchDinner As Button
+    Friend WithEvents btnCatBreakfast As Button
+    Friend WithEvents btnCatAll As Button
+    Friend WithEvents flpMenu As FlowLayoutPanel
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label5 As Label
+    Friend WithEvents Label4 As Label
 
 End Class
