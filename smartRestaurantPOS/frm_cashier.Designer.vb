@@ -404,7 +404,7 @@ Partial Class frm_cashier
         btnBack.Text = "←"
         btnBack.UseVisualStyleBackColor = False
         ' 
-        ' Form1
+        ' frm_cashier
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
@@ -414,7 +414,7 @@ Partial Class frm_cashier
         Controls.Add(grpReceipt)
         Controls.Add(grpPayment)
         Controls.Add(grpMenu)
-        Name = "Form1"
+        Name = "frm_cashier"
         StartPosition = FormStartPosition.CenterScreen
         Text = "Smart Restaurant POS"
         grpMenu.ResumeLayout(False)

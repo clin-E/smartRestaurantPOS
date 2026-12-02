@@ -1,6 +1,6 @@
 ﻿Imports System.Drawing.Drawing2D
 
-Public Class frmRoleSelect
+Public Class frm_RoleSelect
 
     Private ReadOnly cardBgColor As Color = Color.FromArgb(243, 243, 243)
     Private ReadOnly avatarNormalColor As Color = Color.FromArgb(166, 166, 166)

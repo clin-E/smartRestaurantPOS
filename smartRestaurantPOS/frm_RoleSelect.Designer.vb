@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class frmRoleSelect
+Partial Class frm_RoleSelect
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.

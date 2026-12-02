@@ -26,6 +26,7 @@ Partial Class frm_manager
         lblManagerInfo = New Label()
         btnBack = New Button()
         rtbSalesLog = New RichTextBox()
+        CheckBox1 = New CheckBox()
         pnlTopBar.SuspendLayout()
         SuspendLayout()
         ' 
@@ -36,7 +37,7 @@ Partial Class frm_manager
         pnlTopBar.Dock = DockStyle.Top
         pnlTopBar.Location = New Point(0, 0)
         pnlTopBar.Name = "pnlTopBar"
-        pnlTopBar.Size = New Size(784, 45)
+        pnlTopBar.Size = New Size(941, 45)
         pnlTopBar.TabIndex = 2
         ' 
         ' lblManagerInfo
@@ -69,26 +70,39 @@ Partial Class frm_manager
         rtbSalesLog.Location = New Point(0, 45)
         rtbSalesLog.Name = "rtbSalesLog"
         rtbSalesLog.ReadOnly = True
-        rtbSalesLog.Size = New Size(784, 416)
+        rtbSalesLog.Size = New Size(941, 436)
         rtbSalesLog.TabIndex = 3
         rtbSalesLog.Text = ""
         rtbSalesLog.WordWrap = False
         ' 
-        ' frm_full_log
+        ' CheckBox1
+        ' 
+        CheckBox1.AutoSize = True
+        CheckBox1.Location = New Point(978, 218)
+        CheckBox1.Name = "CheckBox1"
+        CheckBox1.Size = New Size(84, 19)
+        CheckBox1.TabIndex = 4
+        CheckBox1.Text = "CheckBox1"
+        CheckBox1.UseVisualStyleBackColor = True
+        ' 
+        ' frm_manager
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(784, 461)
+        ClientSize = New Size(941, 481)
+        Controls.Add(CheckBox1)
         Controls.Add(rtbSalesLog)
         Controls.Add(pnlTopBar)
-        Name = "frm_full_log"
+        Name = "frm_manager"
         Text = "Manager Portal - CSV Database"
         pnlTopBar.ResumeLayout(False)
         pnlTopBar.PerformLayout()
         ResumeLayout(False)
+        PerformLayout()
     End Sub
     Friend WithEvents pnlTopBar As Panel
     Friend WithEvents btnBack As Button
     Friend WithEvents lblManagerInfo As Label
     Friend WithEvents rtbSalesLog As RichTextBox
+    Friend WithEvents CheckBox1 As CheckBox
 End Class
