@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class frmManager
+Partial Class frm_full_log
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -74,14 +74,14 @@ Partial Class frmManager
         rtbSalesLog.Text = ""
         rtbSalesLog.WordWrap = False
         ' 
-        ' frmManager
+        ' frm_full_log
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(784, 461)
         Controls.Add(rtbSalesLog)
         Controls.Add(pnlTopBar)
-        Name = "frmManager"
+        Name = "frm_full_log"
         Text = "Manager Portal - CSV Database"
         pnlTopBar.ResumeLayout(False)
         pnlTopBar.PerformLayout()

@@ -4,7 +4,7 @@ Imports System.IO
 Imports System.Reflection
 Imports Microsoft.VisualBasic.FileIO
 
-Public Class frmManager
+Public Class frm_full_log
 
     Private dgvSalesLog As DataGridView
     Private pnlBottomBar As Panel
@@ -299,4 +299,7 @@ Public Class frmManager
         Me.Close()
     End Sub
 
+    Private Sub rtbSalesLog_TextChanged(sender As Object, e As EventArgs) Handles rtbSalesLog.TextChanged
+
+    End Sub
 End Class

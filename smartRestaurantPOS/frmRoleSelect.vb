@@ -29,7 +29,7 @@ Public Class frmRoleSelect
         Handles picManager.Click, lblManager.Click
 
         Me.Hide()
-        Using managerForm As New frmManager()
+        Using managerForm As New frmManager_home()
             managerForm.ShowDialog()
         End Using
         Me.Show()
