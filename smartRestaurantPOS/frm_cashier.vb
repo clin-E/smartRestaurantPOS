@@ -4,7 +4,7 @@ Imports System.IO
 Imports System.Reflection
 Imports System.Text
 
-Public Class Form1
+Public Class frm_cashier
 
     ' --- MENU ITEM MODEL ---
     Private Class PosMenuItem

@@ -4,7 +4,7 @@ Imports System.IO
 Imports System.Reflection
 Imports Microsoft.VisualBasic.FileIO
 
-Public Class frm_full_log
+Public Class frm_manager
 
     Private dgvSalesLog As DataGridView
     Private pnlBottomBar As Panel

@@ -19,7 +19,7 @@ Public Class frmRoleSelect
         Handles picCashier.Click, lblCashier.Click
 
         Me.Hide()
-        Using posForm As New Form1()
+        Using posForm As New frm_cashier()
             posForm.ShowDialog()
         End Using
         ' Brings back the role selector when you close the POS window
@@ -37,7 +37,7 @@ Public Class frmRoleSelect
             Exit Sub
         End If
         Me.Hide()
-        Using managerForm As New frm_full_log()
+        Using managerForm As New frm_manager()
             managerForm.ShowDialog()
         End Using
         Me.Show()
