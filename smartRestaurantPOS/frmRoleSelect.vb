@@ -5,6 +5,8 @@ Public Class frmRoleSelect
     Private ReadOnly cardBgColor As Color = Color.FromArgb(243, 243, 243)
     Private ReadOnly avatarNormalColor As Color = Color.FromArgb(166, 166, 166)
     Private ReadOnly avatarHoverColor As Color = Color.FromArgb(110, 110, 110)
+    Private Const MASTER_PIN As String = "7432"
+
 
     ' 1. Draw both circular user icons when the startup window opens
     Private Sub frmRoleSelect_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -25,11 +27,17 @@ Public Class frmRoleSelect
     End Sub
 
     ' 3. MANAGER PLACEHOLDER: Safe message until frmManager is added
+
+
     Private Sub OpenManager_Click(sender As Object, e As EventArgs) _
         Handles picManager.Click, lblManager.Click
-
+        Dim typedpin As String = InputBox("Enter pin ")
+        If typedpin <> MASTER_PIN Then
+            MessageBox.Show("Incorrect PIN.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
         Me.Hide()
-        Using managerForm As New frmManager_home()
+        Using managerForm As New frm_full_log()
             managerForm.ShowDialog()
         End Using
         Me.Show()
